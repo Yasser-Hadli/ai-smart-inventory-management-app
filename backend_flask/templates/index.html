@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #7367f0 0%, #5f27cd 100%);
+        }
+        .navbar {
+            background: linear-gradient(135deg, #5f27cd 0%, #7367f0 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,0.1);
+        }
+        .navbar-nav .nav-link.active {
+            color: #fff !important;
+            background: rgba(255,255,255,0.2);
+        }
+        .btn-card {
+            background: linear-gradient(135deg, #e0c3fc 60%, #8ec5fc 100%);
+            width: 100%;
+            height: 140px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(115,103,240,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .btn-card .btn {
+            width: 90%;
+            height: 60px;
+            font-size: 1.3rem;
+            border-radius: 12px;
+            background: #7367f0;
+            color: #fff;
+            border: none;
+            box-shadow: 0 2px 8px rgba(115,103,240,0.12);
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .btn-card .btn.active, .btn-card .btn:focus {
+            background: #c3aed6;
+            color: #7367f0;
+            box-shadow: 0 4px 16px rgba(115,103,240,0.18);
+        }
+        .metrics-card {
+            background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%);
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(115,103,240,0.10);
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 2px solid transparent;
+            min-height: 140px;
+            position: relative;
+        }
+        .metrics-card .card-content {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+        }
+        .progress-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #7367f0, #5f27cd);
+            border-radius: 8px;
+            height: 8px;
+            transition: width 0.3s ease;
+        }
+        .progress-text {
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .metrics-card h4 {
+            color: #7367f0;
+            margin-bottom: 18px;
+        }
+        .metrics-card table th, .metrics-card table td {
+            text-align: center;
+        }
+        .dataset-radio-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ede7fa;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(115,103,240,0.10);
+            padding: 18px 32px;
+            margin-bottom: 32px;
+            gap: 24px;
+        }
+        .dataset-radio-label {
+            color: #7367f0;
+            font-weight: 600;
+            margin-bottom: 0;
+            margin-right: 18px;
+            font-size: 1.15rem;
+        }
+        .custom-radio-btn {
+            display: inline-block;
+            border-radius: 12px;
+            background: #f3e7e9;
+            color: #7367f0;
+            font-weight: 500;
+            padding: 10px 28px;
+            margin: 0 6px;
+            cursor: pointer;
+            border: 2px solid #e0c3fc;
+            transition: background 0.2s, color 0.2s, border 0.2s;
+            font-size: 1.08rem;
+            box-shadow: 0 2px 8px rgba(115,103,240,0.07);
+        }
+        .custom-radio-btn.selected {
+            background: #7367f0;
+            color: #fff;
+            border: 2px solid #5f27cd;
+        }
+        .custom-radio-btn input[type="radio"] {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .btn-card { height: 90px; }
+            .btn-card .btn { font-size: 1rem; height: 40px; }
+            .metrics-card { padding: 12px; min-height: 90px; }
+            .metrics-card .card-content { top: 12px; left: 12px; right: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">Oraimo Detection</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Entraînement</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/test">Test</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid mt-4">
+        <!-- Boutons radio dataset centrés et stylés -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-10">
+                <div class="dataset-radio-group">
+                    <span class="dataset-radio-label">Dataset de :</span>
+                    <label class="custom-radio-btn selected" id="label1500">
+                        <input class="form-check-input" type="radio" name="datasetRadio" id="dataset1500" value="1500" checked>
+                        1500 images
+                    </label>
+                    <label class="custom-radio-btn" id="label3000">
+                        <input class="form-check-input" type="radio" name="datasetRadio" id="dataset3000" value="3000">
+                        3000 images
+                    </label>
+                    <label class="custom-radio-btn" id="label5400">
+                        <input class="form-check-input" type="radio" name="datasetRadio" id="dataset5400" value="5400">
+                        5400 images
+                    </label>
+                </div>
+            </div>
+        </div>
+        <!-- Aligner chaque bouton et sa card sur la même ligne -->
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="btn-card" id="btn-card0">
+                    <button class="btn" onclick="showCard(0)">Entraînement YOLOv8</button>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="metrics-card" id="metrics-card0">
+                    <div class="card-content" id="card-content0">
+                        <h4>YOLOv8 Metrics</h4>
+                        <p class="text-muted">Cliquez sur "Entraînement YOLOv8" pour évaluer le modèle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="btn-card" id="btn-card1">
+                    <button class="btn" onclick="showCard(1)">Entraînement YOLOv9</button>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="metrics-card" id="metrics-card1">
+                    <div class="card-content" id="card-content1">
+                        <h4>YOLOv9 Metrics</h4>
+                        <p class="text-muted">Cliquez sur "Entraînement YOLOv9" pour évaluer le modèle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="btn-card" id="btn-card2">
+                    <button class="btn" onclick="showCard(2)">Entraînement YOLOv10</button>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="metrics-card" id="metrics-card2">
+                    <div class="card-content" id="card-content2">
+                        <h4>YOLOv10 Metrics</h4>
+                        <p class="text-muted">Cliquez sur "Entraînement YOLOv10" pour évaluer le modèle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="btn-card" id="btn-card3">
+                    <button class="btn" onclick="showCard(3)">Entraînement YOLOv11</button>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="metrics-card" id="metrics-card3">
+                    <div class="card-content" id="card-content3">
+                        <h4>YOLOv11 Metrics</h4>
+                        <p class="text-muted">Cliquez sur "Entraînement YOLOv11" pour évaluer le modèle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Nouvelle card large pour le meilleur résultat et la comparaison -->
+    <div class="container-fluid mb-4">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="metrics-card" id="best-comparison-card" style="min-height:180px;">
+                    <h4>Comparaison des modèles YOLO</h4>
+                    <div id="best-model-result" class="mb-3"></div>
+                    <div id="comparison-table"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Métriques organisées par dataset
+        const metricsByDataset = {
+            '1500': [
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null }
+            ],
+            '3000': [
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null }
+            ],
+            '5400': [
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null },
+                { mAP50: null, mAP5095: null, precision: null, recall: null }
+            ]
+        };
+        let activeCard = null;
+        function fillMetrics() {
+            // Cette fonction n'est plus nécessaire car les métriques sont affichées directement dans card-content
+            // Gardée pour compatibilité mais ne fait rien
+        }
+        async function showCard(idx) {
+            const dataset = document.querySelector('input[name="datasetRadio"]:checked').value;
+            const modelNames = ["YOLOv8", "YOLOv9", "YOLOv10", "YOLOv11"];
+            const modelName = modelNames[idx];
+            
+            // Réinitialise toutes les cartes pour le nouveau dataset
+            resetAllCards();
+            
+            // Affiche une barre de progression
+            document.getElementById('card-content'+idx).innerHTML = `
+                <div class="progress-container">
+                    <div class="progress-text" style="color: #7367f0; font-weight: bold;">Évaluation de ${modelName} sur dataset ${dataset}...</div>
+                    <div class="progress" style="background: rgba(255,255,255,0.2); border-radius: 8px; height: 8px;">
+                        <div class="progress-bar" id="progress-${idx}" style="width: 0%"></div>
+                    </div>
+                </div>
+            `;
+            
+            // Active le bouton et la carte
+            for (let i = 0; i < 4; i++) {
+                document.querySelector('#btn-card'+i+' .btn').classList.remove('active');
+                document.getElementById('metrics-card'+i).classList.remove('active');
+            }
+            document.querySelector('#btn-card'+idx+' .btn').classList.add('active');
+            document.getElementById('metrics-card'+idx).classList.add('active');
+            activeCard = idx;
+            
+                            // Animation de la barre de progression plus réaliste
+                const progressBar = document.getElementById(`progress-${idx}`);
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    // Progression plus réaliste avec des paliers
+                    if (progress < 20) {
+                        progress += Math.random() * 8 + 2; // Démarrage rapide
+                    } else if (progress < 60) {
+                        progress += Math.random() * 5 + 1; // Progression moyenne
+                    } else if (progress < 85) {
+                        progress += Math.random() * 3 + 0.5; // Ralentissement
+                    } else if (progress < 95) {
+                        progress += Math.random() * 1 + 0.2; // Fin lente
+                    }
+                    
+                    if (progress > 95) progress = 95; // Ne pas aller à 100% avant la fin
+                    progressBar.style.width = progress + '%';
+                }, 300);
+            
+            try {
+                // Appel API pour obtenir les vraies métriques
+                const formData = new FormData();
+                formData.append('model', modelName);
+                formData.append('dataset', dataset);
+                
+                const response = await fetch('/api/train_model', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Erreur lors de l\'évaluation');
+                }
+                
+                const data = await response.json();
+                
+                // Debug: afficher les données reçues
+                console.log('Données reçues:', data);
+                console.log('Métriques par classe:', data.class_metrics);
+                
+                // Arrête l'animation de progression
+                clearInterval(progressInterval);
+                
+                // Met à jour les métriques avec les vraies valeurs
+                metricsByDataset[dataset][idx] = data.metrics;
+                
+                // Génère le tableau des métriques par classe
+                let classTableHTML = '';
+                console.log('class_metrics reçu:', data.class_metrics);
+                console.log('Type de class_metrics:', typeof data.class_metrics);
+                console.log('Keys de class_metrics:', Object.keys(data.class_metrics || {}));
+                
+                if (data.class_metrics && Object.keys(data.class_metrics).length > 0) {
+                    classTableHTML = `
+                        <h5 class="mt-4 mb-3" style="color: #7367f0;">Métriques par classe</h5>
+                        <table class="table table-bordered table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Classe</th>
+                                    <th>mAP50</th>
+                                    <th>mAP50-95</th>
+                                    <th>Précision</th>
+                                    <th>Rappel</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+                    
+                    for (const [className, classMetrics] of Object.entries(data.class_metrics)) {
+                        console.log(`Classe ${className}:`, classMetrics);
+                        classTableHTML += `
+                            <tr>
+                                <td style="font-size: 0.9rem;">${className}</td>
+                                <td>${classMetrics.mAP50 || 0}</td>
+                                <td>${classMetrics.mAP5095 || 0}</td>
+                                <td>${classMetrics.precision || 0}</td>
+                                <td>${classMetrics.recall || 0}</td>
+                            </tr>`;
+                    }
+                    classTableHTML += `</tbody></table>`;
+                } else {
+                    console.log('Aucune métrique par classe trouvée');
+                    classTableHTML = `
+                        <h5 class="mt-4 mb-3" style="color: #7367f0;">Métriques par classe</h5>
+                        <p class="text-muted">Aucune métrique par classe disponible</p>`;
+                }
+                
+                // Affiche le contenu final avec barre à 100%
+                document.getElementById('card-content'+idx).innerHTML = `
+                    <div class="progress-container">
+                        <div class="progress-text" style="color: #28a745; font-weight: bold;">Évaluation terminée !</div>
+                        <div class="progress" style="background: rgba(255,255,255,0.2); border-radius: 8px; height: 8px;">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <h4>Métriques ${modelName}</h4>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>mAP50</th>
+                                <th>mAP50-95</th>
+                                <th>Précision</th>
+                                <th>Rappel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>${metricsByDataset[dataset][idx].mAP50}</td>
+                                <td>${metricsByDataset[dataset][idx].mAP5095}</td>
+                                <td>${metricsByDataset[dataset][idx].precision}</td>
+                                <td>${metricsByDataset[dataset][idx].recall}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    ${classTableHTML}
+                `;
+                
+                // Met à jour la comparaison
+                fillComparisonCard();
+                
+            } catch (error) {
+                clearInterval(progressInterval);
+                document.getElementById('card-content'+idx).innerHTML = `
+                    <div class="alert alert-danger">
+                        <strong>Erreur :</strong> ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function resetAllCards() {
+            const modelNames = ["YOLOv8", "YOLOv9", "YOLOv10", "YOLOv11"];
+            for (let i = 0; i < 4; i++) {
+                document.getElementById('card-content'+i).innerHTML = `
+                    <h4>Métriques ${modelNames[i]}</h4>
+                    <p class="text-muted">Cliquez sur "Entraînement ${modelNames[i]}" pour évaluer le modèle</p>
+                `;
+            }
+            // Désactive tous les boutons
+            for (let i = 0; i < 4; i++) {
+                document.querySelector('#btn-card'+i+' .btn').classList.remove('active');
+                document.getElementById('metrics-card'+i).classList.remove('active');
+            }
+            activeCard = null;
+        }
+        
+        function getBestModel() {
+            const dataset = document.querySelector('input[name="datasetRadio"]:checked').value;
+            const metrics = metricsByDataset[dataset];
+            let bestModel = null;
+            let bestDataset = null;
+            let bestMAP = -1;
+            
+            // Cherche le meilleur modèle dans le dataset actuel
+            for (let i = 0; i < metrics.length; i++) {
+                if (metrics[i].mAP5095 !== null && parseFloat(metrics[i].mAP5095) > bestMAP) {
+                    bestMAP = parseFloat(metrics[i].mAP5095);
+                    bestModel = ["YOLOv8", "YOLOv9", "YOLOv10", "YOLOv11"][i];
+                    bestDataset = dataset;
+                }
+            }
+            
+            return { model: bestModel, dataset: bestDataset, mAP: bestMAP };
+        }
+        function fillComparisonCard() {
+            const modelNames = ["YOLOv8", "YOLOv9", "YOLOv10", "YOLOv11"];
+            
+            // Vérifie s'il y a des tests effectués dans tous les datasets
+            let anyTested = false;
+            for (const dataset in metricsByDataset) {
+                for (let i = 0; i < metricsByDataset[dataset].length; i++) {
+                    if (metricsByDataset[dataset][i].mAP50 !== null) {
+                        anyTested = true;
+                        break;
+                    }
+                }
+                if (anyTested) break;
+            }
+            
+            if (!anyTested) {
+                document.getElementById('best-model-result').innerHTML = '<em>Aucun modèle évalué pour le moment</em>';
+                document.getElementById('comparison-table').innerHTML = '<em>Cliquez sur "Entraînement" pour évaluer les modèles</em>';
+                return;
+            }
+            
+            // Trouve le meilleur modèle global
+            let bestModel = null;
+            let bestDataset = null;
+            let bestMAP = -1;
+            
+            for (const dataset in metricsByDataset) {
+                for (let i = 0; i < metricsByDataset[dataset].length; i++) {
+                    const m = metricsByDataset[dataset][i];
+                    if (m.mAP5095 !== null && parseFloat(m.mAP5095) > bestMAP) {
+                        bestMAP = parseFloat(m.mAP5095);
+                        bestModel = modelNames[i];
+                        bestDataset = dataset;
+                    }
+                }
+            }
+            
+            // Affichage du meilleur modèle global
+            if (bestModel !== null) {
+                document.getElementById('best-model-result').innerHTML =
+                    `<strong>Meilleur modèle global :</strong> <span style="color:#7367f0">${bestModel}</span> <span style="color:#6c757d;">(Dataset ${bestDataset})</span> <span style="color:#28a745;">- mAP50-95 = <b>${bestMAP}</b></span>`;
+            }
+            
+            // Tableaux de comparaison par dataset
+            let tableHTML = `<h5 class="mb-3">Comparaison des modèles testés par dataset</h5>`;
+            
+            for (const dataset in metricsByDataset) {
+                const metrics = metricsByDataset[dataset];
+                let datasetTested = false;
+                
+                // Vérifie si ce dataset a des tests
+                for (let i = 0; i < metrics.length; i++) {
+                    if (metrics[i].mAP50 !== null) {
+                        datasetTested = true;
+                        break;
+                    }
+                }
+                
+                if (!datasetTested) continue;
+                
+                tableHTML += `<div class="mb-4">
+                    <h6 class="mb-2" style="color:#7367f0;">Dataset de ${dataset} images</h6>
+                    <table class="table table-bordered table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>Modèle</th>
+                                <th>mAP50</th>
+                                <th>mAP50-95</th>
+                                <th>Précision</th>
+                                <th>Rappel</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                
+                // Trier les modèles par ordre croissant (YOLOv8, YOLOv9, YOLOv10, YOLOv11)
+                for (let i = 0; i < metrics.length; i++) {
+                    const m = metrics[i];
+                    if (m.mAP50 === null) continue;
+                    
+                    const mAP50 = m.mAP50;
+                    const mAP5095 = m.mAP5095;
+                    const precision = m.precision;
+                    const recall = m.recall;
+                    
+                    const isBest = (bestModel === modelNames[i] && bestDataset === dataset);
+                    tableHTML += `<tr${isBest ? ' style="background:#e0c3fc;"' : ''}>
+                        <td>${modelNames[i]}</td>
+                        <td>${mAP50}</td>
+                        <td>${mAP5095}</td>
+                        <td>${precision}</td>
+                        <td>${recall}</td>
+                    </tr>`;
+                }
+                
+                tableHTML += `</tbody></table></div>`;
+            }
+            
+            document.getElementById('comparison-table').innerHTML = tableHTML;
+        }
+        // Gestion du style radio custom
+        function updateRadioStyle() {
+            const radios = [
+                {input: document.getElementById('dataset1500'), label: document.getElementById('label1500')},
+                {input: document.getElementById('dataset3000'), label: document.getElementById('label3000')},
+                {input: document.getElementById('dataset5400'), label: document.getElementById('label5400')}
+            ];
+            radios.forEach(r => {
+                if (r.input.checked) {
+                    r.label.classList.add('selected');
+                } else {
+                    r.label.classList.remove('selected');
+                }
+            });
+        }
+        
+        function onDatasetChange() {
+            updateRadioStyle();
+            resetAllCards();
+            fillComparisonCard();
+        }
+        
+        document.getElementById('dataset1500').addEventListener('change', onDatasetChange);
+        document.getElementById('dataset3000').addEventListener('change', onDatasetChange);
+        document.getElementById('dataset5400').addEventListener('change', onDatasetChange);
+        
+        // Initialisation
+        window.onload = function() {
+            activeCard = null;
+            fillComparisonCard();
+            updateRadioStyle();
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

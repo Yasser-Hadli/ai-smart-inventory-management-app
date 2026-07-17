@@ -1,0 +1,15 @@
+{
+  "ar": [
+    "operationSelection",
+    "chooseOperation",
+    "sale",
+    "restock"
+  ],
+
+  "fr": [
+    "operationSelection",
+    "chooseOperation",
+    "sale",
+    "restock"
+  ]
+}

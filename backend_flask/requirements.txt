@@ -1,0 +1,10 @@
+flask==2.3.3
+pillow==10.0.1
+numpy==1.26.4
+requests==2.31.0
+opencv-python==4.8.1.78
+ultralytics>=8.1.0  # Version minimum pour YOLOv9/v10
+torch>=2.1.0
+torchvision>=0.16.0
+
+

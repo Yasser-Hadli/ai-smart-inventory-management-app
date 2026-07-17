@@ -1,0 +1,48 @@
+﻿# Python
+__pycache__/
+*.pyc
+env/
+venv/
+env_windows/
+.venv/
+
+# Secrets
+.env
+*.key
+
+# Flutter
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+pubspec.lock
+
+# Android / Gradle
+android/.gradle/
+*.apk
+*.aab
+
+# Large files
+*.pt
+*.mp4
+*.avi
+*.zip
+*.rar
+
+# Datasets
+1500/
+3000/
+5403/
+datasets/
+
+# System
+.DS_Store
+Thumbs.db
+mon_env/
+
+# Backend generated files
+mon_env/
+runs/
+annotated_result.jpg
+tempCodeRunnerFile.py

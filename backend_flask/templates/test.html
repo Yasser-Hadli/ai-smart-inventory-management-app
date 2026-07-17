@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test YOLO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #7367f0 0%, #5f27cd 100%);
+        }
+        .navbar {
+            background: linear-gradient(135deg, #5f27cd 0%, #7367f0 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,0.1);
+        }
+        .navbar-nav .nav-link.active {
+            color: #fff !important;
+            background: rgba(255,255,255,0.2);
+        }
+        .wide-card {
+            background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%);
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(115,103,240,0.10);
+            padding: 32px 24px;
+            margin-bottom: 32px;
+            border: 2px solid transparent;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .yolo-btn-row {
+            margin-bottom: 32px;
+        }
+        .yolo-btn-card {
+            background: linear-gradient(135deg, #e0c3fc 60%, #8ec5fc 100%);
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(115,103,240,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 8px;
+            margin: 0 8px;
+            min-height: 120px;
+        }
+        .yolo-btn-card .model-title {
+            font-weight: bold;
+            color: #7367f0;
+            margin-bottom: 10px;
+        }
+        .yolo-btn-card .btn {
+            width: 100%;
+            border-radius: 12px;
+            background: #7367f0;
+            color: #fff;
+            border: none;
+            font-size: 1.1rem;
+            margin-top: 8px;
+            box-shadow: 0 2px 8px rgba(115,103,240,0.12);
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .yolo-btn-card .btn.active, .yolo-btn-card .btn:focus {
+            background: #c3aed6;
+            color: #7367f0;
+            box-shadow: 0 4px 16px rgba(115,103,240,0.18);
+        }
+        .test-section {
+            margin-top: 32px;
+        }
+        .metrics-table {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(115,103,240,0.08);
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+        .metrics-table th, .metrics-table td {
+            text-align: center;
+        }
+        .comparison-table {
+            background: #f3e7e9;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(115,103,240,0.08);
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+        .dataset-radio-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ede7fa;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(115,103,240,0.10);
+            padding: 18px 32px;
+            margin-bottom: 32px;
+            gap: 24px;
+        }
+        .dataset-radio-label {
+            color: #7367f0;
+            font-weight: 600;
+            margin-bottom: 0;
+            margin-right: 18px;
+            font-size: 1.15rem;
+        }
+        .custom-radio-btn {
+            display: inline-block;
+            border-radius: 12px;
+            background: #f3e7e9;
+            color: #7367f0;
+            font-weight: 500;
+            padding: 10px 28px;
+            margin: 0 6px;
+            cursor: pointer;
+            border: 2px solid #e0c3fc;
+            transition: background 0.2s, color 0.2s, border 0.2s;
+            font-size: 1.08rem;
+            box-shadow: 0 2px 8px rgba(115,103,240,0.07);
+        }
+        .custom-radio-btn.selected {
+            background: #7367f0;
+            color: #fff;
+            border: 2px solid #5f27cd;
+        }
+        .custom-radio-btn input[type="radio"] {
+            display: none;
+        }
+        @media (max-width: 992px) {
+            .test-section .row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">Oraimo Detection</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Entraînement</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/test">Test</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid mt-4">
+        <!-- Boutons radio dataset centrés et stylés -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-10">
+                <div class="dataset-radio-group">
+                    <span class="dataset-radio-label">Dataset de :</span>
+                    <label class="custom-radio-btn selected" id="label1500">
+                        <input class="form-check-input" type="radio" name="datasetRadio" id="dataset1500" value="1500" checked>
+                        1500 images
+                    </label>
+                    <label class="custom-radio-btn" id="label3000">
+                        <input class="form-check-input" type="radio" name="datasetRadio" id="dataset3000" value="3000">
+                        3000 images
+                    </label>
+                    <label class="custom-radio-btn" id="label5400">
+                        <input class="form-check-input" type="radio" name="datasetRadio" id="dataset5400" value="5400">
+                        5400 images
+                    </label>
+                </div>
+            </div>
+        </div>
+        <!-- Bouton charger image large -->
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="wide-card">
+                    <form id="uploadForm" enctype="multipart/form-data" class="w-100 d-flex flex-column flex-md-row align-items-center justify-content-center gap-3">
+                        <input type="file" id="imageInput" name="image" accept="image/*" class="form-control form-control-lg" style="max-width:400px;">
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- 4 boutons YOLO alignés horizontalement -->
+        <div class="row yolo-btn-row justify-content-center">
+            <div class="col-md-2">
+                <div class="yolo-btn-card">
+                    <div class="model-title">YOLOv8</div>
+                    <button class="btn" onclick="testYolo(0)">Tester YOLOv8</button>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="yolo-btn-card">
+                    <div class="model-title">YOLOv9</div>
+                    <button class="btn" onclick="testYolo(1)">Tester YOLOv9</button>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="yolo-btn-card">
+                    <div class="model-title">YOLOv10</div>
+                    <button class="btn" onclick="testYolo(2)">Tester YOLOv10</button>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="yolo-btn-card">
+                    <div class="model-title">YOLOv11</div>
+                    <button class="btn" onclick="testYolo(3)">Tester YOLOv11</button>
+                </div>
+            </div>
+        </div>
+        <!-- Section résultats test et comparaison -->
+        <div class="test-section">
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div id="test-metrics-table"></div>
+                    <div id="annotated-image-container" class="mt-3"></div>
+                </div>
+                <div class="col-md-5">
+                    <div id="test-comparison-table"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Stockage des métriques par dataset
+        const testMetricsByDataset = {
+            '1500': {},
+            '3000': {},
+            '5400': {}
+        };
+        const modelNames = ["YOLOv8", "YOLOv9", "YOLOv10", "YOLOv11"];
+        let lastTested = null;
+        let uploadedImageURL = null;
+
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                if (uploadedImageURL) URL.revokeObjectURL(uploadedImageURL);
+                uploadedImageURL = URL.createObjectURL(e.target.files[0]);
+            }
+        });
+
+        async function testYolo(idx) {
+            const dataset = document.querySelector('input[name="datasetRadio"]:checked').value;
+            const fileInput = document.getElementById('imageInput');
+            
+            if (!fileInput.files[0]) {
+                alert("Veuillez sélectionner une image à tester.");
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('image', fileInput.files[0]);
+            formData.append('model', modelNames[idx]);
+            formData.append('dataset', dataset);
+            
+            try {
+                // Appel API backend
+                const res = await fetch('/api/test_yolo', { method: 'POST', body: formData });
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    alert(`Erreur lors du test ${modelNames[idx]}: ${errorData.error || 'Erreur inconnue'}`);
+                    return;
+                }
+                const data = await res.json();
+                
+                // Affiche les métriques
+                testMetricsByDataset[dataset][modelNames[idx]] = data.metrics;
+                lastTested = { model: modelNames[idx], dataset: dataset };
+                showTestMetrics(modelNames[idx], dataset);
+                showComparisonTable();
+                
+                // Affiche l'image annotée
+                document.getElementById('annotated-image-container').innerHTML = `
+                    <div class="text-center">
+                        <div class="mb-2 fw-bold" style="color:#FFFFFF;">Image annotée (${modelNames[idx]})</div>
+                        <img src="data:image/png;base64,${data.annotated_image}" alt="Image annotée" style="max-width:100%;max-height:320px;border-radius:12px;border:2px solid #FFFFFF;">
+                    </div>
+                `;
+            } catch (error) {
+                alert(`Erreur lors du test ${modelNames[idx]}: ${error.message}`);
+            }
+        }
+
+        function showTestMetrics(modelName, dataset) {
+            const m = testMetricsByDataset[dataset][modelName];
+            if (!m || !m.mAP50) return;
+            document.getElementById('test-metrics-table').innerHTML = `
+                <div class="metrics-table">
+                    <h5 class="mb-3">${modelName} - Dataset ${dataset} - Résultats du test</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>mAP50</th>
+                                <th>mAP50-95</th>
+                                <th>Précision</th>
+                                <th>Rappel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>${m.mAP50}</td>
+                                <td>${m.mAP5095}</td>
+                                <td>${m.precision}</td>
+                                <td>${m.recall}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+
+
+        function getBestModel() {
+            let bestModel = null;
+            let bestDataset = null;
+            let bestMAP = -1;
+            
+            for (const dataset in testMetricsByDataset) {
+                for (const modelName in testMetricsByDataset[dataset]) {
+                    const m = testMetricsByDataset[dataset][modelName];
+                    if (m && m.mAP5095 && parseFloat(m.mAP5095) > bestMAP) {
+                        bestMAP = parseFloat(m.mAP5095);
+                        bestModel = modelName;
+                        bestDataset = dataset;
+                    }
+                }
+            }
+            return { model: bestModel, dataset: bestDataset, mAP: bestMAP };
+        }
+
+        function showComparisonTable() {
+            // Vérifie s'il y a des tests effectués
+            let anyTested = false;
+            for (const dataset in testMetricsByDataset) {
+                if (Object.keys(testMetricsByDataset[dataset]).length > 0) {
+                    anyTested = true;
+                    break;
+                }
+            }
+            
+            if (!anyTested) {
+                document.getElementById('test-comparison-table').innerHTML = "";
+                return;
+            }
+            
+            const bestResult = getBestModel();
+            let table = `<div class="comparison-table">
+                <h5 class="mb-3">Comparaison des modèles testés par dataset</h5>`;
+            
+            // Affiche les résultats par dataset
+            for (const dataset in testMetricsByDataset) {
+                const datasetModels = testMetricsByDataset[dataset];
+                if (Object.keys(datasetModels).length === 0) continue;
+                
+                table += `<div class="mb-4">
+                    <h6 class="mb-2" style="color:#7367f0;">Dataset de ${dataset} images</h6>
+                    <table class="table table-bordered table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>Modèle</th>
+                                <th>mAP50</th>
+                                <th>mAP50-95</th>
+                                <th>Précision</th>
+                                <th>Rappel</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                
+                // Trier les modèles par ordre croissant (YOLOv8, YOLOv9, YOLOv10, YOLOv11)
+                const sortedModels = Object.keys(datasetModels).sort((a, b) => {
+                    const versionA = parseInt(a.replace('YOLOv', ''));
+                    const versionB = parseInt(b.replace('YOLOv', ''));
+                    return versionA - versionB;
+                });
+                
+                for (const modelName of sortedModels) {
+                    const m = datasetModels[modelName];
+                    if (!m || !m.mAP50) continue;
+                    
+                    const isBest = (bestResult.model === modelName && bestResult.dataset === dataset);
+                    table += `<tr${isBest ? ' style="background:#e0c3fc;"' : ''}>
+                        <td>${modelName}</td>
+                        <td>${m.mAP50}</td>
+                        <td>${m.mAP5095}</td>
+                        <td>${m.precision}</td>
+                        <td>${m.recall}</td>
+                    </tr>`;
+                }
+                
+                table += `</tbody></table></div>`;
+            }
+            
+            if (bestResult.model !== null) {
+                table += `<div class="mt-3 p-3" style="background:#f8f9fa; border-radius:8px;">
+                    <strong>Meilleur modèle global :</strong> 
+                    <span style="color:#7367f0; font-weight:bold;">${bestResult.model}</span> 
+                    <span style="color:#6c757d;">(Dataset ${bestResult.dataset})</span> 
+                    <span style="color:#28a745;">- mAP50-95 = <b>${bestResult.mAP}</b></span>
+                </div>`;
+            }
+            
+            table += `</div>`;
+            document.getElementById('test-comparison-table').innerHTML = table;
+        }
+        // Gestion du style radio custom
+        function updateRadioStyle() {
+            const radios = [
+                {input: document.getElementById('dataset1500'), label: document.getElementById('label1500')},
+                {input: document.getElementById('dataset3000'), label: document.getElementById('label3000')},
+                {input: document.getElementById('dataset5400'), label: document.getElementById('label5400')}
+            ];
+            radios.forEach(r => {
+                if (r.input.checked) {
+                    r.label.classList.add('selected');
+                } else {
+                    r.label.classList.remove('selected');
+                }
+            });
+        }
+//changement ici -----------------------
+        function resetTestResults() {
+    for (const dataset in testMetricsByDataset) {
+        testMetricsByDataset[dataset] = {};
+    }
+    document.getElementById('test-metrics-table').innerHTML = '';
+    document.getElementById('annotated-image-container').innerHTML = '';
+    document.getElementById('test-comparison-table').innerHTML = '';
+}
+
+document.getElementById('imageInput').addEventListener('change', function(e) {
+    if (e.target.files && e.target.files[0]) {
+        resetTestResults(); // <-- Ajout de cette ligne
+        if (uploadedImageURL) URL.revokeObjectURL(uploadedImageURL);
+        uploadedImageURL = URL.createObjectURL(e.target.files[0]);
+    }
+});
+        document.getElementById('dataset1500').addEventListener('change', updateRadioStyle);
+        document.getElementById('dataset3000').addEventListener('change', updateRadioStyle);
+        document.getElementById('dataset5400').addEventListener('change', updateRadioStyle);
+        // Initialisation
+        updateRadioStyle();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

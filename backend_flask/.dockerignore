@@ -1,0 +1,33 @@
+# Fichiers système
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv
+
+# Environnement virtuel
+mon_env/
+
+# Logs et fichiers temporaires
+*.log
+runs/
+*.tmp
+
+# Fichiers de développement
+.git/
+.gitignore
+README.md
+*.md
+
+# Fichiers de données volumineux (optionnel, peut être monté en volume)
+# best_*.pt
+# 1500/
+# 3000/
+# 5403/
+
+
